@@ -12,7 +12,7 @@ const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '127.0.0.1';
 
 // Use env secret in production; fall back to deterministic per-machine dev secret persisted in db metadata if needed
-const DEFAULT_SECRET = process.env.JWT_SECRET || crypto.createHash('sha256').update(`nexus-cse-portal-${ROOT_DIR}`).digest('hex');
+const DEFAULT_SECRET = process.env.JWT_SECRET || crypto.createHash('sha256').update(`cse-networking-portal-${ROOT_DIR}`).digest('hex');
 const TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 const ALLOWED_CATEGORIES = [

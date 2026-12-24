@@ -1,5 +1,5 @@
 {
-  "name": "nexus-cse-networking-portal",
+  "name": "cse-networking-portal",
   "version": "1.0.0",
   "description": "Real-time CSE Campus Networking Portal for Students, Alumni, and Admins with RFC 6455 WebSockets, Projects, Messaging, Forums, Mentorship Office Hours, Referral Board, Interactive Skill Graph, and Live Study Rooms.",
   "main": "server.js",

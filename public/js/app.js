@@ -160,7 +160,7 @@
           <div class="auth-hero">
             <div class="brand-mark">
               <div class="brand-logo">${icon('zap', 20)}</div>
-              <span>Nexus<span class="gradient-text">CSE</span></span>
+              <span>CSE <span class="gradient-text">Networking Portal</span></span>
               <span class="badge badge-emerald" style="font-size:.66rem">Live WebSocket</span>
             </div>
             <h1>Where <span class="gradient-text">CSE Students &amp; Alumni</span> Build Together.</h1>
@@ -196,7 +196,7 @@
               <form id="login-form">
                 <div class="field"><label>Campus Email</label><input class="input" type="email" name="email" placeholder="you@cse.campus.edu" required /></div>
                 <div class="field"><label>Password</label><input class="input" type="password" name="password" placeholder="••••••••" required /></div>
-                <button class="btn btn-primary" style="width:100%;padding:11px" type="submit">Sign In to NexusCSE</button>
+                <button class="btn btn-primary" style="width:100%;padding:11px" type="submit">Sign In to Portal</button>
               </form>
             ` : `
               <form id="register-form">
@@ -270,7 +270,7 @@
             <div class="sidebar-header">
               <div class="brand-mark" style="cursor:pointer" onclick="App.navigate('dashboard')">
                 <div class="brand-logo" style="width:32px;height:32px;border-radius:9px">${icon('zap', 17)}</div>
-                <span>Nexus<span class="gradient-text">CSE</span></span>
+                <span>CSE <span class="gradient-text">Portal</span></span>
               </div>
               <button class="btn btn-ghost btn-icon sm mobile-menu-btn" id="close-sidebar-btn">${icon('x', 18)}</button>
             </div>

@@ -107,7 +107,7 @@ const apiHandler = createApiHandler(wsHub);
 server.listen(PORT, HOST, () => {
   console.log('');
   console.log('  ╔══════════════════════════════════════════════════════╗');
-  console.log('  ║   NexusCSE — Real-Time Campus Networking Portal     ║');
+  console.log('  ║   CSE Networking Portal — Real-Time Campus Hub      ║');
   console.log('  ╚══════════════════════════════════════════════════════╝');
   console.log(`  🌐  Web App:      http://${HOST}:${PORT}`);
   console.log(`  ⚡  WebSocket:    ws://${HOST}:${PORT}/ws`);

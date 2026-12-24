@@ -346,7 +346,7 @@ function createApiHandler(wsHub) {
         broadcastActivity(db, wsHub, {
           type: 'join',
           actorId: user.id,
-          text: `joined NexusCSE as a ${role} (${user.batch})`,
+          text: `joined CSE Networking Portal as a ${role} (${user.batch})`,
           target: 'network',
         });
 
@@ -1320,7 +1320,7 @@ function createApiHandler(wsHub) {
           description,
           dateTime,
           durationMinutes,
-          meetingLink: safeStr(body.meetingLink, 200) || `https://meet.nexus-cse.demo/${user.id}-${Date.now().toString(36)}`,
+          meetingLink: safeStr(body.meetingLink, 200) || `https://meet.cse-portal.example/${user.id}-${Date.now().toString(36)}`,
           status: 'available',
           bookedBy: null,
           studentNote: '',
@@ -1669,7 +1669,7 @@ function createApiHandler(wsHub) {
           target.verificationStatus = 'approved';
           if (!target.badges.includes('Verified Alumni')) target.badges.push('Verified Alumni');
           awardXp(db, target.id, 50);
-          createNotification(db, wsHub, target.id, 'verified', 'You are now a Verified Alumnus! ✓', 'Your alumni badge is active across NexusCSE.', 'dashboard');
+          createNotification(db, wsHub, target.id, 'verified', 'You are now a Verified Alumnus! ✓', 'Your alumni badge is active across CSE Networking Portal.', 'dashboard');
           pushAuditLog(db, admin.id, 'VERIFY_ALUMNI', target.name, 'Approved Verified Alumni status');
         } else {
           target.verified = false;

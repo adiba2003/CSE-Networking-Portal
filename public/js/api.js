@@ -1,7 +1,7 @@
 (function () {
-  const TOKEN_KEY = 'nexus_cse_token';
-  const THEME_KEY = 'nexus_cse_theme';
-  const SOUND_KEY = 'nexus_cse_sound';
+  const TOKEN_KEY = 'cse_portal_token';
+  const THEME_KEY = 'cse_portal_theme';
+  const SOUND_KEY = 'cse_portal_sound';
 
   const API = {
     getToken() {
