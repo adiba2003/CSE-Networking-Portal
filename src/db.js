@@ -82,7 +82,7 @@ function getDb() {
 
 function saveDb(immediate = false) {
   if (!state) return;
-  if (immediate) {
+  if (immediate || process.env.VERCEL) {
     if (saveTimer) {
       clearTimeout(saveTimer);
       saveTimer = null;

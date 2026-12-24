@@ -1,6 +1,5 @@
 {
   "version": 2,
-  "outputDirectory": "public",
   "headers": [
     {
       "source": "/(index\\.html|js/.*|css/.*)?",
@@ -8,9 +7,5 @@
         { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
       ]
     }
-  ],
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index.js?__path=:path*" },
-    { "source": "/((?!css/|js/|api/|favicon\\.ico).*)", "destination": "/index.html" }
   ]
 }

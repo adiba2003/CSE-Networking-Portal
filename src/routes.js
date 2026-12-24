@@ -294,6 +294,22 @@ function createApiHandler(wsHub) {
   }
 
   return async function handleApi(req, res, pathname, url) {
+    // Normalize rewritten paths defensively (handles both server.js and api/index.js on Vercel)
+    if (pathname === '/api/index.js' || pathname === '/api/index') {
+      const headerPath = req.headers['x-api-path'];
+      const queryPath = url.searchParams.get('__path') ?? (req.query && req.query.__path);
+      if (typeof headerPath === 'string' && headerPath.startsWith('/api/')) {
+        const parsed = new URL(headerPath, 'http://localhost');
+        pathname = decodeURIComponent(parsed.pathname);
+        for (const [k, v] of parsed.searchParams.entries()) {
+          if (!url.searchParams.has(k)) url.searchParams.set(k, v);
+        }
+      } else if (queryPath !== null && queryPath !== undefined) {
+        const seg = Array.isArray(queryPath) ? queryPath.join('/') : String(queryPath);
+        url.searchParams.delete('__path');
+        pathname = `/api/${seg.replace(/^\/+/, '')}`;
+      }
+    }
     const method = req.method.toUpperCase();
     const db = getDb();
 
