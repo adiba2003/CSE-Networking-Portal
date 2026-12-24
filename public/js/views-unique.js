@@ -556,12 +556,20 @@
     }).join('');
 
     container.querySelectorAll('[data-timer-act]').forEach((b) => b.addEventListener('click', async () => {
-      await API.post(`/api/study-rooms/${b.dataset.roomId}/timer`, { action: b.dataset.timerAct, mode: b.dataset.timerMode || 'focus' });
+      const res = await API.post(`/api/study-rooms/${b.dataset.roomId}/timer`, { action: b.dataset.timerAct, mode: b.dataset.timerMode || 'focus' });
+      if (WSClient.isFallback() && res.room) {
+        cachedRooms = cachedRooms.map((x) => (x.id === res.room.id ? res.room : x));
+        renderStudyRoomsGrid(container);
+      }
     }));
     container.querySelectorAll('[data-room-toggle]').forEach((b) => b.addEventListener('click', async () => {
       const act = b.dataset.inRoom === 'true' ? 'leave' : 'join';
       await API.post(`/api/study-rooms/${b.dataset.roomToggle}/${act}`);
-      toast(act === 'join' ? 'Joined Focus Room!' : 'Left Room', 'Timer and presence are synced live via WebSocket.', 'info');
+      toast(act === 'join' ? 'Joined Focus Room!' : 'Left Room', 'Timer and presence synced.', 'info');
+      if (WSClient.isFallback()) {
+        const d = await API.get('/api/study-rooms');
+        V.handleStudyRoomsUpdate(d.rooms);
+      }
     }));
     container.querySelectorAll('[data-room-msg-form]').forEach((f) => f.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -569,7 +577,11 @@
       const text = input.value.trim();
       if (!text) return;
       input.value = '';
-      await API.post(`/api/study-rooms/${f.dataset.roomMsgForm}/messages`, { text });
+      const res = await API.post(`/api/study-rooms/${f.dataset.roomMsgForm}/messages`, { text });
+      if (WSClient.isFallback() && res.room) {
+        cachedRooms = cachedRooms.map((x) => (x.id === res.room.id ? res.room : x));
+        renderStudyRoomsGrid(container);
+      }
     }));
   }
 

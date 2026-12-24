@@ -231,7 +231,8 @@
       document.getElementById('code-composer-wrap').style.display = 'none';
       WSClient.send('typing', { chatType: chatState.type, targetId: chatState.targetId, isTyping: false });
       try {
-        await API.post('/api/messages', { type: chatState.type, targetId: chatState.targetId, text, code });
+        const res = await API.post('/api/messages', { type: chatState.type, targetId: chatState.targetId, text, code });
+        if (WSClient.isFallback() && res.message) V.handleIncomingMessage(res.message);
       } catch (err) { toast('Send Failed', err.message, 'error'); }
     });
   };

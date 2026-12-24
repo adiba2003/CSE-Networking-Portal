@@ -4,12 +4,12 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
+const DATA_DIR = process.env.DATA_DIR || (process.env.VERCEL ? '/tmp/cse-networking-portal-data' : path.join(ROOT_DIR, 'data'));
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
 const PORT = Number(process.env.PORT || 3000);
-const HOST = process.env.HOST || '127.0.0.1';
+const HOST = process.env.HOST || '0.0.0.0';
 
 // Use env secret in production; fall back to deterministic per-machine dev secret persisted in db metadata if needed
 const DEFAULT_SECRET = process.env.JWT_SECRET || crypto.createHash('sha256').update(`cse-networking-portal-${ROOT_DIR}`).digest('hex');

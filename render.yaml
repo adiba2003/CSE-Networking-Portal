@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cse-networking-portal
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@cse.campus.edu
+      - key: ADMIN_PASSWORD
+        sync: false

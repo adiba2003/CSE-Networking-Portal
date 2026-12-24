@@ -39,13 +39,17 @@
     },
 
     bindWsEvents() {
-      WSClient.on('status', ({ connected }) => {
+      WSClient.on('status', ({ connected, mode }) => {
         this.state.wsConnected = connected;
         const pill = document.getElementById('ws-status-pill');
         if (pill) {
           pill.className = `live-pill ${connected ? '' : 'offline'}`;
-          pill.innerHTML = `<span class="pulse-dot"></span>${connected ? `${this.state.onlineUserIds.length || 1} Online · Live` : 'Reconnecting…'}`;
+          pill.innerHTML = `<span class="pulse-dot"></span>${connected ? (mode === 'poll' ? 'Live · Sync' : `${this.state.onlineUserIds.length || 1} Online · Live`) : 'Reconnecting…'}`;
         }
+      });
+
+      WSClient.on('poll:tick', () => {
+        if (this.state.view === 'notifications') this.renderCurrentView();
       });
 
       WSClient.on('connected', (d) => {
