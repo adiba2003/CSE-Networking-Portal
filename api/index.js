@@ -56,6 +56,23 @@ module.exports = async function handler(req, res) {
   }
 
   url.searchParams.delete('__path');
+
+  // If still unresolved, return helpful routing info instead of opaque 404
+  if (pathname === '/api/index.js' || pathname === '/api/index') {
+    res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({
+      error: 'API route could not be resolved. Please hard-refresh (Ctrl+Shift+R) and ensure the latest deployment is active.',
+      debug: {
+        method: req.method,
+        url: req.url,
+        hasApiPathHeader: Boolean(req.headers['x-api-path']),
+        hasQueryPath: Boolean(req.query && req.query.__path),
+        matchedPath: req.headers['x-matched-path'] || null,
+      },
+    }));
+    return;
+  }
+
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
