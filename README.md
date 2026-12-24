@@ -1,5 +1,7 @@
 # CSE Networking Portal — Real-Time Campus Networking Platform
 
+> **Live Demo:** [https://cse-networking-portal.vercel.app/](https://cse-networking-portal.vercel.app/)
+
 A full-stack, **zero-dependency**, real-time **CSE Campus Networking Portal** for Students, Alumni, and Faculty Administrators — powered by a pure Node.js HTTP server, a custom **RFC 6455 WebSocket engine**, salted `scrypt` password hashing, HMAC-SHA256 JWT authentication, and atomic persistent storage.
 
 ---
