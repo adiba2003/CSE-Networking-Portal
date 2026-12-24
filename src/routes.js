@@ -41,6 +41,18 @@ function sendJson(res, status, data) {
 }
 
 function readBody(req) {
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+      return Promise.resolve(req.body);
+    }
+    if (Buffer.isBuffer(req.body)) {
+      const txt = req.body.toString('utf8');
+      return Promise.resolve(txt ? JSON.parse(txt) : {});
+    }
+    if (typeof req.body === 'string') {
+      return Promise.resolve(req.body ? JSON.parse(req.body) : {});
+    }
+  }
   return new Promise((resolve, reject) => {
     const chunks = [];
     let size = 0;
