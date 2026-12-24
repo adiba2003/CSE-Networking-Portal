@@ -169,7 +169,6 @@
             <div class="brand-mark">
               <div class="brand-logo">${icon('zap', 20)}</div>
               <span>CSE <span class="gradient-text">Networking Portal</span></span>
-              <span class="badge badge-emerald" style="font-size:.66rem">Live WebSocket</span>
             </div>
             <h1>Where <span class="gradient-text">CSE Students &amp; Alumni</span> Build Together.</h1>
             <p class="lead">A real-time campus networking portal combining project showcases, instant messaging, technical Q&amp;A forums, alumni mentorship office hours, referral boards, an interactive skill graph, and synced Pomodoro study rooms.</p>
