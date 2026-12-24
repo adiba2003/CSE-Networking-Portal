@@ -1,6 +1,6 @@
 (function () {
   const TOKEN_KEY = 'cse_portal_token';
-  const THEME_KEY = 'cse_portal_theme';
+  const THEME_KEY = 'cse_portal_theme_v2';
   const SOUND_KEY = 'cse_portal_sound';
 
   const API = {
@@ -12,7 +12,7 @@
       else localStorage.removeItem(TOKEN_KEY);
     },
     getTheme() {
-      return localStorage.getItem(THEME_KEY) || 'dark';
+      return localStorage.getItem(THEME_KEY) || 'light';
     },
     setTheme(theme) {
       localStorage.setItem(THEME_KEY, theme);
@@ -26,6 +26,9 @@
     },
     async request(path, options = {}) {
       const headers = { ...(options.headers || {}) };
+      if (typeof path === 'string' && path.startsWith('/api/')) {
+        headers['X-API-Path'] = path;
+      }
       const token = API.getToken();
       if (token) headers.Authorization = `Bearer ${token}`;
       let body = options.body;

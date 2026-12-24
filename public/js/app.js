@@ -158,8 +158,12 @@
       WSClient.disconnect();
       const root = document.getElementById('app');
       const isLogin = this.state.authMode === 'login';
+      const isDark = API.getTheme() === 'dark';
 
       root.innerHTML = `
+        <button class="btn btn-secondary btn-sm auth-theme-toggle" id="auth-theme-toggle" title="Switch Light / Dark Theme">
+          ${icon(isDark ? 'sun' : 'moon', 15)} <span>${isDark ? 'Light Mode' : 'Dark Mode'}</span>
+        </button>
         <div class="auth-shell">
           <div class="auth-hero">
             <div class="brand-mark">
@@ -219,6 +223,11 @@
         </div>
       `;
 
+      document.getElementById('auth-theme-toggle')?.addEventListener('click', (e) => {
+        const next = API.getTheme() === 'dark' ? 'light' : 'dark';
+        API.setTheme(next);
+        e.currentTarget.innerHTML = `${icon(next === 'dark' ? 'sun' : 'moon', 15)} <span>${next === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>`;
+      });
       document.getElementById('tab-login').addEventListener('click', () => { this.state.authMode = 'login'; this.renderAuth(); });
       document.getElementById('tab-register').addEventListener('click', () => { this.state.authMode = 'register'; this.renderAuth(); });
 

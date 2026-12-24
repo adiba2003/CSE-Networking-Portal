@@ -27,19 +27,35 @@ module.exports = async function handler(req, res) {
   const url = new URL(req.url, `https://${host}`);
   let pathname = decodeURIComponent(url.pathname);
 
-  // Restore original API path when rewritten by vercel.json
-  const rewrittenPath = url.searchParams.get('__path');
-  if (rewrittenPath !== null) {
+  // Restore original API path across all Vercel rewrite variations
+  const headerPath = req.headers['x-api-path'];
+  const queryPath = url.searchParams.get('__path') ?? (req.query && req.query.__path);
+
+  if (typeof headerPath === 'string' && headerPath.startsWith('/api/')) {
+    const parsed = new URL(headerPath, `https://${host}`);
+    pathname = decodeURIComponent(parsed.pathname);
+    for (const [k, v] of parsed.searchParams.entries()) {
+      if (!url.searchParams.has(k)) url.searchParams.set(k, v);
+    }
+  } else if (queryPath !== null && queryPath !== undefined) {
+    const seg = Array.isArray(queryPath) ? queryPath.join('/') : String(queryPath);
     url.searchParams.delete('__path');
-    pathname = `/api/${rewrittenPath.replace(/^\/+/, '')}`;
+    pathname = `/api/${seg.replace(/^\/+/, '')}`;
   } else if (pathname === '/api/index.js' || pathname === '/api/index') {
-    const origHeader = req.headers['x-vercel-original-url'] || req.headers['x-forwarded-uri'];
+    const origHeader =
+      req.headers['x-vercel-original-url'] ||
+      req.headers['x-forwarded-uri'] ||
+      req.headers['x-invoke-path'];
     if (origHeader) {
       const orig = new URL(origHeader, `https://${host}`);
       pathname = decodeURIComponent(orig.pathname);
+      for (const [k, v] of orig.searchParams.entries()) {
+        if (!url.searchParams.has(k)) url.searchParams.set(k, v);
+      }
     }
   }
 
+  url.searchParams.delete('__path');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');

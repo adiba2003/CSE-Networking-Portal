@@ -154,6 +154,19 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
   background-clip: text;
   color: transparent;
 }
+[data-theme="light"] .gradient-text {
+  background: linear-gradient(120deg, #4f46e5 0%, #0d9488 55%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.auth-theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  z-index: 50;
+  box-shadow: var(--shadow-sm);
+}
 .auth-hero p.lead {
   font-size: 1.08rem;
   line-height: 1.65;
